@@ -1,0 +1,15 @@
+sku,product,category,stock,lead_days,safety_stock,sold_d1,sold_d2,sold_d3,sold_d4,sold_d5,sold_d6,sold_d7
+GR-101,Basmati Rice,Grains,20,7,10,4,5,6,5,4,6,5
+GR-102,Wheat Flour,Grains,65,4,12,8,9,9,11,10,8,8
+GR-103,Toor Dal,Grains,46,4,8,4,5,5,4,6,6,5
+GR-104,Poha,Grains,26,3,5,3,4,3,2,4,5,4
+DY-201,Whole Milk,Dairy,8,2,6,10,12,11,14,13,15,16
+DY-202,Plain Curd,Dairy,26,2,6,7,8,9,7,10,7,8
+DY-203,Paneer,Dairy,0,2,4,3,3,4,4,4,3,4
+PN-301,Sunflower Oil,Pantry,23,5,8,3,4,4,4,5,4,4
+PN-302,Fine Sugar,Pantry,82,5,10,5,6,5,7,6,6,7
+PN-303,Black Tea,Pantry,57,6,6,3,5,4,4,3,5,4
+SN-401,Glucose Biscuits,Snacks,110,3,15,11,12,13,11,14,16,14
+SN-402,Roasted Peanuts,Snacks,34,4,7,4,3,5,3,4,5,4
+BV-501,Orange Juice,Beverages,52,3,8,6,8,6,7,9,8,5
+BV-502,Mineral Water,Beverages,130,2,15,11,11,12,13,15,14,15
