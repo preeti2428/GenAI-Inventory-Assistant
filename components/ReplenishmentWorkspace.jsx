@@ -1,6 +1,7 @@
 'use client';
 
 import {useEffect, useState} from 'react';
+import SupplierComparison from './SupplierComparison';
 import {confirmPurchase,dateFor,normalizeBranch,normalizeQuotes,parseSalesHistory,recordSale,
   scenarioValue,scenarios,settlePurchase,supplyQuote,transferStock} from '../lib/replenishment.mjs';
 
@@ -12,10 +13,10 @@ const when = value => new Date(value).toLocaleString('en-IN',{dateStyle:'medium'
 const keyFor = sku => 'sku:' + sku;
 
 function Fields({fields, values, disabled, onChange}) {
-  return <div className="proc-fields">{fields.map(([key,label,type,min,max,step]) =>
-    <label key={key}><span>{label}</span><input name={key} type={type} required disabled={disabled}
+  return <div className="proc-fields">{fields.map(([key,label,type,min,max,step,optional]) =>
+    <label key={key}><span>{label}</span><input name={key} type={type} required={!optional} disabled={disabled}
       min={min} max={max} step={step} maxLength={type==='text'?80:undefined}
-      {...(onChange ? {value:values[key],onChange:event=>onChange(key,event.target.value)}
+      {...(onChange ? {value:values[key]??'',onChange:event=>onChange(key,event.target.value)}
         : {defaultValue:values[key]})}/></label>)}</div>;
 }
 
@@ -42,7 +43,8 @@ function Bill({product,purchase}) {
 const quoteFields = [
   ['name','Supplier name','text'],['leadDays','Delivery days','number',1,365,1],
   ['available','Available units','number',0,1000000,1],['unitPrice','Unit price (INR)','number',.01,100000,.01],
-  ['shipping','Delivery charge (INR)','number',0,100000,.01],['taxRate','GST rate (%)','number',0,100,.01]
+  ['shipping','Delivery charge (INR)','number',0,100000,.01],['taxRate','GST rate (%)','number',0,100,.01],
+  ['reliability','On-time deliveries % (optional)','number',0,100,.01,true]
 ];
 const branchFields = [['name','Branch name','text'],['stock','Branch stock','number',0,1000000,1],
   ['reserve','Units to keep at branch','number',0,1000000,1]];
@@ -184,7 +186,9 @@ export default function ReplenishmentWorkspace({base,items,portfolio,ledger,defa
                 <p className="proc-note">Confirmation creates a purchase order here. The estimate is available to share with the supplier.</p>
               </> : <p>{active.risk==='Healthy'?'Stock does not require a purchase order under this scenario.'
                 :'No supplier quote can fulfil this item. Add or update a quote below.'}</p>}
-            {active.offers.length>0 && <details className="proc-config"><summary>Compare suppliers</summary>
+            <SupplierComparison key={sku+JSON.stringify(active.quotes)} quotes={active.quotes}
+              disabled={disabled} sample={base.sample&&!ledger.quotes[keyFor(sku)]}/>
+            {active.offers.length>0 && <details className="proc-config"><summary>Purchase quote details</summary>
               <div className="table-scroll"><table><thead><tr>{['Supplier','Lead time','Units','Timing','Estimate'].map(a=><th key={a}>{a}</th>)}</tr></thead>
                 <tbody>{active.offers.map(offer=><tr key={offer.quote.name}><td>{offer.quote.name}</td>
                   <td>{offer.quote.leadDays} days</td><td>{offer.qty}</td><td>{offer.timely?'In time':'Late risk'}</td><td>{money(offer.bill.total)}</td></tr>)}</tbody>

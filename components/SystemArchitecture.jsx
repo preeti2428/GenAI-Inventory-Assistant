@@ -15,7 +15,7 @@ const nodes=[
     summary:'Store stock, sales imports, quotes, orders and audit records. Search supplier policies by relevance.',
     output:'Current synced stock, supplier quotes, policy matches and validated sales history.',action:'Open ERP data pipeline'},
   {id:'assistant',icon:'sparkles',title:'Grounded assistant',spec:'Groq GPT-OSS 120B with fallback',
-    summary:'Read stock, forecast drivers, policies, scenario quantities, supplier quotes and order status through six read-only tools.',
+    summary:'Read stock, forecasts, supplier policies, scenario quantities, quotes, weighted supplier comparisons and order status through seven read-only tools.',
     output:'Answers with a tool trace. Live Groq requests can use up to four tool rounds.',action:'Open grounded assistant'},
   {id:'outputs',icon:'package',title:'Decisions and purchase orders',spec:'INR estimates and IST timestamps',
     summary:'Generate a decision brief and submit a draft. An Admin can approve it, then record the receipt when stock arrives.',
