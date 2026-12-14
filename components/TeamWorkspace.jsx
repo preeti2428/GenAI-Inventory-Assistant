@@ -70,6 +70,7 @@ export default function TeamWorkspace({inventoryCsv,inventoryQuotes,focusStage})
       else{
         if(payload.action==='logout'){setState(null);setReply(null);}
         if(payload.action==='login'||payload.action==='resume'){setPassword(null);setRemember(false);setSku('');}
+        if(payload.action==='publicDemo')setReply(null);
         if(payload.action==='inventory')setSku('');
         setRevision(old=>old+1);
       }
@@ -98,13 +99,25 @@ export default function TeamWorkspace({inventoryCsv,inventoryQuotes,focusStage})
   return <section className="page team" aria-labelledby="team-title">
     <header className="team-hero"><div><h1 id="team-title" tabIndex={-1}>Planning team workspace</h1>
       <p>Forecast demand, simulate disruptions and review purchases before approval.</p></div>
-      {role&&<div className="team-actions"><span className="team-role">{role}</span>
+      {role&&<div className="team-actions"><span className="team-role">{state.publicDemo?'Public demo · '+role:role}</span>
+        {state.publicDemo&&<label>Demo role <select value={role} disabled={busy}
+          onChange={event=>perform({action:'publicDemo',role:event.target.value})}>
+          {roleNames.map(name=><option key={name}>{name}</option>)}</select></label>}
         <button className="subtle" onClick={()=>perform({action:'logout'})} disabled={busy}>Sign out</button></div>}</header>
     {error&&<p className="notice error" role="alert">{error}</p>}
     {notice&&<p className="notice" role="status">{notice}</p>}
     {!state&&!error&&<p className="notice" role="status">Loading team workspace…</p>}
     {state&&!role&&<article className="card team-card team-login">
-      <h2>Sign in to the team</h2>
+      {state.publicDemoAvailable&&<>
+        <h2>Try the public demo</h2>
+        <p>Choose a role to explore a shared workspace with sample inventory and purchase orders.</p>
+        <div className="team-actions">
+          {roleNames.map(name=><button key={name} type="button" className="primary" disabled={busy}
+            onClick={()=>perform({action:'publicDemo',role:name})}>Enter as {name}</button>)}
+        </div>
+      </>}
+      <details className="team-private-login" open={state.publicDemoAvailable?undefined:true}>
+      <summary>Sign in to your team workspace</summary>
       <p>Planners prepare drafts, Admins decide, and Viewers can inspect forecasts and orders.</p>
       <form className="team-form" onSubmit={event=>{
         event.preventDefault();
@@ -124,6 +137,7 @@ export default function TeamWorkspace({inventoryCsv,inventoryQuotes,focusStage})
       </form>
       {state.remembered?.length>0&&<button type="button" className="subtle" disabled={busy}
         onClick={()=>perform({action:'forget'})}>Forget saved roles on this browser</button>}
+      </details>
     </article>}
     {role&&plan&&<>
       <div className="team-pipeline">
@@ -166,7 +180,7 @@ export default function TeamWorkspace({inventoryCsv,inventoryQuotes,focusStage})
         <article className="card team-card" id="team-data">
           <h2>ERP sales pipeline</h2>
           <p>{state.sample?'Using labelled sample stock and simulated sales history.':'Using the synced team inventory.'}</p>
-          {canPlan&&<>
+          {canPlan&&!state.publicDemo&&<>
             <button className="subtle" disabled={busy||!inventoryCsv}
               onClick={()=>perform({action:'inventory',csv:inventoryCsv,quotes:inventoryQuotes})}>Sync current inventory and quotes</button>
             <label className="team-upload">ERP sales CSV<input type="file" accept=".csv,text/csv" disabled={busy}
@@ -179,7 +193,8 @@ export default function TeamWorkspace({inventoryCsv,inventoryQuotes,focusStage})
                 try{await perform({action:'history',csv:await file.text()});}catch{setError('Could not read the file.');}
               }}/></label>
           </>}
-          <p className="team-muted">Use SKU, date and units sold, with an optional stockout flag. The importer validates rows, merges duplicate product days and reports rejected records.</p>
+          {state.publicDemo?<p className="team-muted">CSV import is available in the private team workspace.</p>:
+            <p className="team-muted">Use SKU, date and units sold, with an optional stockout flag. The importer validates rows, merges duplicate product days and reports rejected records.</p>}
         </article>
       </div>
       <article className="card team-card" id="team-assistant">

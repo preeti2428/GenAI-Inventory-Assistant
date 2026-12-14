@@ -70,6 +70,8 @@ Run **START PLANNING TEAM.cmd** for an interactive localhost demo. In **Planning
 
 On your own browser, select **Remember this role on this browser for 7 days** when signing in. After sign-out, select the same role to sign in without entering its password again. Each role must be verified separately. Select **Forget saved roles on this browser** on the sign-in screen to remove the saved sign-ins.
 
+The hosted **Public demo** opens Admin, Planner and Viewer with one click. Demo stock, drafts and audit records are shared by demo visitors and stored separately from the private team. The demo uses sample data and the rule-based assistant. Set `TEAM_PUBLIC_DEMO=0` to hide the public demo and invalidate its sessions.
+
 Postgres stores the shared workspace in a single JSONB row. Each write locks that row within a transaction, so draft, approval and receipt changes remain consistent across Vercel instances. The Windows launcher continues to use its own SQLite data. Local demo credentials apply only to the localhost setup.
 
 ## Project structure

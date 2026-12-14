@@ -13,6 +13,8 @@
 .team-actions,.team-form,.team-bar { display:flex; flex-wrap:wrap; align-items:end; gap:9px; }
 .team-bar { justify-content:space-between; }
 .team-card .team-form { margin:10px 0; }
+.team-private-login { margin-top:16px; }
+.team-private-login summary { cursor:pointer; font-weight:650; margin-bottom:10px; }
 .team-form .team-remember { display:flex; flex:1 0 100%; align-items:center; gap:8px; }
 .team-form .team-remember input { width:auto; min-height:0; margin:0; }
 .team label { display:grid; gap:4px; font-weight:600; font-size:.9rem; }

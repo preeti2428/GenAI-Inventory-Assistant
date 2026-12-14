@@ -3,7 +3,8 @@ import {planInventory} from '../../../lib/inventory.mjs';
 import {cleanSales} from '../../../lib/team-forecast.mjs';
 import {answerTeam} from '../../../lib/team-assistant.mjs';
 import {TeamStorageError} from '../../../lib/team-postgres.mjs';
-import {audit,changeTeam,cookie,decideDraft,demoMode,forgetRoles,getRole,login,readTeam,rememberedRoles,rememberRole,resumeRole,submitDraft,
+import {audit,changeTeam,cookie,decideDraft,demoMode,forgetRoles,getTeamSession,login,publicDemoEnabled,readTeam,
+  rememberedRoles,rememberRole,resumeRole,startPublicDemo,submitDraft,
   teamEnabled,teamPlan,verifiedQuotes} from '../../../lib/team-server.mjs';
 
 export const runtime='nodejs';
@@ -26,20 +27,22 @@ const can=(role,action)=>action==='ask'||(['approve','reject','receive'].include
 
 export async function GET(request){
   if(!teamEnabled())return blocked();
-  const role=getRole(request);
-  if(!role){
+  const session=getTeamSession(request);
+  if(!session){
     const secure=secureRequest(request);
     const demo=demoMode();
-    return json({role:null,demo,canRemember:secure&&!demo,remembered:rememberedRoles(request,secure)});
+    return json({role:null,demo,publicDemoAvailable:publicDemoEnabled(),canRemember:secure&&!demo,
+      remembered:rememberedRoles(request,secure)});
   }
+  const {role,publicDemo}=session;
   try{
-    const state=await readTeam();
+    const state=await readTeam(publicDemo);
     const products=planInventory(state.csv).map(({sku,product})=>({sku,product}));
     const query=new URL(request.url).searchParams;
     const sku=query.get('sku')||products.find(item=>item.sku==='GR-101')?.sku||products[0].sku;
     const change=Number(query.get('change')||0),delay=Number(query.get('delay')||0);
     const plan=teamPlan(state,sku,change,delay);
-    return json({role,demo:demoMode(),products,plan,orders:state.orders,
+    return json({role,demo:demoMode(),publicDemo,products,plan,orders:state.orders,
       audit:role==='Viewer'?[]:state.audit.slice(0,150),sample:state.sample,historyRows:state.history.length,input:{change,delay},version:state.version});
   }catch(error){return failed(error);}
 }
@@ -52,6 +55,11 @@ export async function POST(request){
     const {action,role:requested,password,remember,sku,change=0,delay=0,csv,quotes,question,id,version}
       =JSON.parse(await(await limitedBody(request,950000)).text())??{};
     const secure=secureRequest(request);
+    if(action==='publicDemo'){
+      const token=startPublicDemo(requested);
+      if(!token)return json({error:'Choose an available demo role.'},403);
+      return withCookies(json({role:requested}),[cookie(token,secure)]);
+    }
     if(action==='login'||action==='resume'){
       const saved=action==='resume';
       const token=saved?resumeRole(request,requested,secure):login(requested,password);
@@ -64,15 +72,19 @@ export async function POST(request){
     }
     if(action==='logout')return json({role:null},200,{'Set-Cookie':cookie('',secure,0)});
     if(action==='forget')return withCookies(json({message:'Saved roles cleared from this browser.'}),forgetRoles(secure));
-    const role=getRole(request);
-    if(!role)return json({error:'Sign in to the team workspace.'},401);
+    const session=getTeamSession(request);
+    if(!session)return json({error:'Sign in to the team workspace.'},401);
+    const {role,publicDemo}=session;
     if(!can(role,action))return json({error:'This action requires a different role.'},403);
+    if(publicDemo&&(action==='inventory'||action==='history')){
+      return json({error:'The public demo uses sample data.'},403);
+    }
     if(action==='ask'){
       if(typeof question!=='string'||!question.trim()||question.length>500)throw Error('Enter a question up to 500 characters.');
-      const state=await readTeam();
+      const state=await readTeam(publicDemo);
       const plan=teamPlan(state,sku,change,delay);
       const orders=state.orders.filter(order=>order.sku===sku).slice(0,10).map(({id,status,created})=>({id,status,created}));
-      return json(await answerTeam(question,{...plan,orders},process.env.GROQ_API_KEY?.trim()));
+      return json(await answerTeam(question,{...plan,orders},publicDemo?undefined:process.env.GROQ_API_KEY?.trim()));
     }
     return json(await changeTeam(state=>{
       if(action==='inventory'){
@@ -104,6 +116,6 @@ export async function POST(request){
         return {message:order.id+' '+order.status.toLowerCase()+'.',order};
       }
       throw Error('Unknown team action.');
-    }));
+    },publicDemo));
   }catch(error){return failed(error);}
 }
