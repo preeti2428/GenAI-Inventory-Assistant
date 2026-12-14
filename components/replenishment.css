@@ -33,6 +33,9 @@
 .proc-config { border-top:1px solid var(--proc-line); padding:10px 0 0; margin:12px 0 0; }
 .proc-config summary,.proc-order summary { cursor:pointer; font-weight:650; color:#4c3091; }
 .proc-config form,.proc-config .table-scroll { margin-top:10px; }
+.proc-agent-form label { flex:1 1 270px; }
+.proc-agent-answer { white-space:pre-wrap; }
+.proc-agent-evidence { max-height:240px; overflow:auto; background:#f7f4fd; padding:10px; border-radius:8px; }
 .proc-quote { border:1px solid var(--proc-line); border-radius:9px; margin:8px 0; }
 .proc-quote legend { font-size:.88rem; font-weight:600; }
 .proc-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(146px,1fr)); gap:9px; margin:6px 0 11px; }

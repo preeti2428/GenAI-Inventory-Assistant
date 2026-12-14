@@ -6,12 +6,57 @@ import {comparisonQuotes,defaultSupplierWeights,supplierMetrics} from '../lib/su
 const rupees=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'});
 const labels=Object.fromEntries(supplierMetrics.map(({key,label})=>[key,label]));
 
-export default function SupplierComparison({quotes,disabled,sample}){
+function SupplierAgent({payload,stockCoverDays,disabled}){
+  const [question,setQuestion]=useState('');
+  const [reply,setReply]=useState(null);
+  const [error,setError]=useState('');
+  const [busy,setBusy]=useState(false);
+
+  async function ask(event){
+    event.preventDefault();
+    setBusy(true);setReply(null);setError('');
+    try{
+      const response=await fetch('/api/supplier-agent',{method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({...payload,stockCoverDays,question})});
+      const result=await response.json();
+      if(!response.ok)throw Error(result.error||'Supplier agent failed.');
+      setReply(result);
+    }catch(error){
+      setError(error.message==='Failed to fetch'?'Supplier agent is unavailable. Please try again.':error.message);
+    }finally{setBusy(false);}
+  }
+
+  return <div className="proc-config">
+    <h3>Ask the supplier agent</h3>
+    <p>Ask for a recommendation based on your priorities, current stock cover or both.</p>
+    <form className="proc-inline proc-agent-form" onSubmit={ask}>
+      <label><span>Your question</span><input value={question} onChange={event=>setQuestion(event.target.value)}
+        required maxLength={500} placeholder="Who can deliver before we run out? Speed matters most."/></label>
+      <button className="primary" disabled={disabled||busy}>{busy?'Agent is checking…':'Ask agent'}</button>
+    </form>
+    {error&&<p className="notice error" role="alert">{error}</p>}
+    {reply&&<>
+      <div className="notice" role="status"><strong>{reply.mode}</strong><p className="proc-agent-answer">{reply.answer}</p></div>
+      {reply.trace.length>0&&<details className="proc-config" open>
+        <summary>Agent tool calls ({reply.trace.length})</summary>
+        {reply.trace.map(({name,args,result},index)=><details key={index} className="proc-config">
+          <summary>{name} {result.error?'· Error':''}</summary>
+          <pre className="proc-agent-evidence">{JSON.stringify({input:args,output:result},null,2)}</pre>
+        </details>)}
+      </details>}
+    </>}
+  </div>;
+}
+
+export default function SupplierComparison({quotes,stockCoverDays,disabled,sample}){
   const [weights,setWeights]=useState(defaultSupplierWeights);
   const [result,setResult]=useState(null);
   const [error,setError]=useState('');
   const [busy,setBusy]=useState(false);
   const winner=result?.suppliers.find(row=>row.id===result.recommendedId);
+  const payload={suppliers:comparisonQuotes(quotes),
+    weights:Object.fromEntries(supplierMetrics.map(({key})=>[key,Number(weights[key])]))};
 
   async function compare(event){
     event.preventDefault();
@@ -19,8 +64,7 @@ export default function SupplierComparison({quotes,disabled,sample}){
     try{
       const response=await fetch('/api/supplier-comparison',{method:'POST',
         headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({suppliers:comparisonQuotes(quotes),
-          weights:Object.fromEntries(supplierMetrics.map(({key})=>[key,Number(weights[key])]))})});
+        body:JSON.stringify(payload)});
       const data=await response.json();
       if(!response.ok)throw Error(data.error||'Supplier comparison failed.');
       setResult(data);
@@ -64,5 +108,7 @@ export default function SupplierComparison({quotes,disabled,sample}){
       </table></div>
       <p className="proc-note">Use the purchase draft to check available quantity, stockout timing and total cost before confirming.</p>
     </>}
+    {quotes.length>0&&<SupplierAgent payload={payload} stockCoverDays={stockCoverDays}
+      disabled={disabled||supplierMetrics.some(({key})=>weights[key]==='')}/>}
   </details>;
 }

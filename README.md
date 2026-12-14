@@ -96,6 +96,15 @@ The response includes `status: "success"`, `recommendedId: "express"`, and score
 - Invalid or duplicate IDs and invalid weights return HTTP 400. Unknown selected IDs return HTTP 404. The UI displays the API error. The endpoint compares the supplied browser quotes without a model or database call.
 - Run `node --test tests/*.test.mjs` and `npm run build`. The ranking is in `lib/supplier-comparison.mjs`, the API is in `app/api/supplier-comparison/route.js`, and the comparison UI is in `components/SupplierComparison.jsx`.
 
+### Agentic supplier demo
+
+In **Replenishment → Compare suppliers → Ask the supplier agent**, ask **“Which supplier can deliver before we run out? Give speed more weight.”** Then try **“Compare suppliers based only on price.”**
+
+- `POST /api/supplier-agent` accepts the same quote and weight fields as the comparison endpoint, plus `question` and `stockCoverDays`.
+- With `GROQ_API_KEY`, the model chooses from three read-only tools: list quotes, compare with weights or supplier IDs, and check delivery against actual stock cover. The server validates model arguments, executes the tool against the current quotes, and provides its results to the model for the next step. The UI shows actual tool inputs and outputs under **Agent tool calls**.
+- JavaScript calculates the scores and timing. The model interprets the request, chooses tools and arguments, and explains the results. The same sample data can yield different recommendations when the priorities change.
+- Without a working model connection, the UI labels the result **Rule-based fallback**. Tests use mock model responses and include an invalid ID followed by another tool call.
+
 ## Project structure
 
 - `app/` contains the dashboard page, layout, styles, and Next.js API routes.

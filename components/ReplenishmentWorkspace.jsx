@@ -187,7 +187,7 @@ export default function ReplenishmentWorkspace({base,items,portfolio,ledger,defa
               </> : <p>{active.risk==='Healthy'?'Stock does not require a purchase order under this scenario.'
                 :'No supplier quote can fulfil this item. Add or update a quote below.'}</p>}
             <SupplierComparison key={sku+JSON.stringify(active.quotes)} quotes={active.quotes}
-              disabled={disabled} sample={base.sample&&!ledger.quotes[keyFor(sku)]}/>
+              stockCoverDays={active.cover} disabled={disabled} sample={base.sample&&!ledger.quotes[keyFor(sku)]}/>
             {active.offers.length>0 && <details className="proc-config"><summary>Purchase quote details</summary>
               <div className="table-scroll"><table><thead><tr>{['Supplier','Lead time','Units','Timing','Estimate'].map(a=><th key={a}>{a}</th>)}</tr></thead>
                 <tbody>{active.offers.map(offer=><tr key={offer.quote.name}><td>{offer.quote.name}</td>
