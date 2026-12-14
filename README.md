@@ -54,13 +54,21 @@ Daily demand is the last seven days of sales divided by seven. The app uses that
 
 Run **START PLANNING TEAM.cmd** for an interactive localhost demo. In **Planning team**, choose a demo Planner, Admin or Viewer and sign in. The launcher enables three deliberately public demo logins for local evaluation.
 
-- Open **System architecture** in the sidebar to inspect the stages and jump into the working flow. The application uses Next.js server routes, Node SQLite and a native JavaScript histogram gradient-boosted model.
+- Open **System architecture** in the sidebar to inspect the stages and jump into the working flow. The application uses Next.js server routes, SQLite for the localhost demo or Postgres when hosted, and a JavaScript histogram gradient-boosted model.
 - The ERP importer accepts SKU or item_code, date or sales_date, and units_sold or quantity. A stockout column is optional. It validates records, merges duplicate product dates and reports skipped rows.
 - With 60 training and holdout rows after lag preparation, the gradient-boosted model uses recent lags and calendar inputs. Short histories use a recent-average fallback. Fourteen- and thirty-day bands are approximate holdout-error estimates.
 - Use a negative or positive demand change and a supplier delay to recalculate the order recommendation. The assistant reads the current team stock snapshot, calculated forecasts and policies. It uses the GPT-OSS 120B model with a server key, six read-only tools and a maximum of four tool rounds. A traced rule-based fallback is available.
 - Planners can submit purchase drafts, while Admins approve, reject and mark receipts. Viewers can review forecasts and orders. Use the decision brief and approved purchase order downloads for confirmed INR estimates and IST timestamps. Supplier emails are previews. Server-side PO decisions and inventory changes are logged.
 - Team data are stored transactionally in SQLite on the local Next.js server, separately from the browser-only inventory ledger. Older workspace JSON is imported when the database is first opened. Use **Sync current inventory and quotes** to send that ledger’s latest snapshot to the team. Keep team storage on a persistent volume and use one server process.
 - For a non-demo local setup, leave TEAM_DEMO unset and set TEAM_LOCAL_ENABLED=1, TEAM_SESSION_SECRET and separate TEAM_ADMIN_PASSWORD, TEAM_PLANNER_PASSWORD and TEAM_VIEWER_PASSWORD values. Use strong credentials. GROQ_API_KEY remains optional for the local demo. Team mode is disabled by default outside the dedicated launcher.
+
+### Enable Planning Team on Vercel
+
+1. In the Vercel project, open **Storage** and connect a hosted Postgres integration such as Neon. Connect it to the Production environment. The app reads `TEAM_DATABASE_URL`, `POSTGRES_URL`, or `DATABASE_URL`, in that order. If setting the URL yourself, use the provider's pooled connection string with its TLS settings.
+2. In **Settings → Environment Variables**, set `TEAM_ENABLED=1` for Production. Add `TEAM_SESSION_SECRET` (at least 32 characters) and three distinct passwords of 16–160 characters as secrets: `TEAM_ADMIN_PASSWORD`, `TEAM_PLANNER_PASSWORD`, and `TEAM_VIEWER_PASSWORD`. Generate independent random values and share each role password only with its users. To generate a secret locally, run `node -p "require('node:crypto').randomBytes(32).toString('hex')"`.
+3. Deploy the updated project and open **Planning team**. The first successful login creates and seeds the Postgres workspace. In a fresh database, it starts with the sample catalog and its own orders and audit history. To use your inventory, sign in as Planner or Admin and use **Sync current inventory and quotes**.
+
+Postgres stores the shared workspace in a single JSONB row. Each write locks that row within a transaction, so draft, approval and receipt changes remain consistent across Vercel instances. The Windows launcher continues to use its own SQLite data. Local demo credentials apply only to the localhost setup.
 
 ## Project structure
 

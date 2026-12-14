@@ -11,7 +11,7 @@ const nodes=[
   {id:'forecast',icon:'trending-up',title:'ML forecaster',spec:'Histogram-based gradient boosting',
     summary:'Train per product on sales lags and calendar features. Short histories use an average forecast.',
     output:'14- and 30-day forecasts, approximate 90% bands and a demand and lead-time simulator.',action:'Open forecast and simulation'},
-  {id:'data',icon:'layers',title:'Inventory and policy data',spec:'SQLite, validated CSVs and TF-IDF',
+  {id:'data',icon:'layers',title:'Inventory and policy data',spec:'Postgres or SQLite, validated CSVs and TF-IDF',
     summary:'Store stock, sales imports, quotes, orders and audit records. Search supplier policies by relevance.',
     output:'Current synced stock, supplier quotes, policy matches and validated sales history.',action:'Open ERP data pipeline'},
   {id:'assistant',icon:'sparkles',title:'Grounded assistant',spec:'Groq GPT-OSS 120B with fallback',
