@@ -13,3 +13,189 @@ SN-401,Glucose Biscuits,Snacks,110,3,15,11,12,13,11,14,16,14
 SN-402,Roasted Peanuts,Snacks,34,4,7,4,3,5,3,4,5,4
 BV-501,Orange Juice,Beverages,52,3,8,6,8,6,7,9,8,5
 BV-502,Mineral Water,Beverages,130,2,15,11,11,12,13,15,14,15
+FR-501,Red Apple,Produce,0,2,5,3,2,4,1,5,6,0
+FR-502,Green Apple,Produce,78,5,10,7,9,6,10,11,5,8
+FR-503,Banana,Produce,160,8,15,14,11,15,16,10,13,12
+FR-504,Orange,Produce,94,4,20,3,7,8,2,5,4,6
+FR-505,Guava,Produce,145,7,8,12,13,7,10,9,11,8
+FR-506,Papaya,Produce,138,3,13,18,12,15,14,16,13,17
+FR-507,Watermelon,Produce,153,6,18,4,7,6,8,5,9,10
+FR-508,Pomegranate,Produce,46,2,6,12,11,13,10,14,15,9
+FR-509,Grapes,Produce,60,5,11,3,5,2,6,7,1,4
+FR-510,Pineapple,Produce,130,8,16,10,7,11,12,6,9,8
+FR-511,Pear,Produce,132,4,21,12,16,17,11,14,13,15
+FR-512,Kiwi,Produce,36,7,9,8,9,3,6,5,7,4
+FR-513,Mango,Produce,128,3,14,14,8,11,10,12,9,13
+FR-514,Sweet Lime,Produce,27,6,19,0,3,2,4,1,5,6
+FR-515,Dragon Fruit,Produce,40,2,7,8,7,9,6,10,11,5
+FR-516,Coconut,Produce,107,5,12,12,14,11,15,16,10,13
+VG-501,Potato,Vegetables,39,3,8,3,2,4,1,5,6,0
+VG-502,Red Onion,Vegetables,96,6,13,7,9,6,10,11,5,8
+VG-503,Tomato,Vegetables,92,2,18,14,11,15,16,10,13,12
+VG-504,Carrot,Vegetables,92,5,6,3,7,8,2,5,4,6
+VG-505,Beetroot,Vegetables,165,8,11,12,13,7,10,9,11,8
+VG-506,Cucumber,Vegetables,163,4,16,18,12,15,14,16,13,17
+VG-507,Bottle Gourd,Vegetables,42,7,21,4,7,6,8,5,9,10
+VG-508,Bitter Gourd,Vegetables,68,3,9,12,11,13,10,14,15,9
+VG-509,Brinjal,Vegetables,74,6,14,3,5,2,6,7,1,4
+VG-510,Okra,Vegetables,86,2,19,10,7,11,12,6,9,8
+VG-511,Spinach,Vegetables,73,5,7,12,16,17,11,14,13,15
+VG-512,Cabbage,Vegetables,135,8,12,8,9,3,6,5,7,4
+VG-513,Cauliflower,Vegetables,149,4,17,14,8,11,10,12,9,13
+VG-514,Green Capsicum,Vegetables,127,7,5,0,3,2,4,1,5,6
+VG-515,Ginger,Vegetables,58,3,10,8,7,9,6,10,11,5
+VG-516,Garlic,Vegetables,130,6,15,12,14,11,15,16,10,13
+CE-501,Brown Rice,Grains,52,4,11,3,2,4,1,5,6,0
+CE-502,Sona Masoori Rice,Grains,48,7,16,7,9,6,10,11,5,8
+CE-503,Idli Rice,Grains,115,3,21,14,11,15,16,10,13,12
+CE-504,Broken Wheat,Grains,107,6,9,3,7,8,2,5,4,6
+CE-505,Rolled Oats,Grains,115,2,14,12,13,7,10,9,11,8
+CE-506,Ragi Flour,Grains,0,5,19,18,12,15,14,16,13,17
+CE-507,Jowar Flour,Grains,80,8,7,4,7,6,8,5,9,10
+CE-508,Bajra Flour,Grains,54,4,12,12,11,13,10,14,15,9
+CE-509,Semolina,Grains,88,7,17,3,5,2,6,7,1,4
+CE-510,Maida,Grains,88,3,5,10,7,11,12,6,9,8
+CE-511,Besan,Grains,163,6,10,12,16,17,11,14,13,15
+CE-512,Quinoa,Grains,109,2,15,8,9,3,6,5,7,4
+CE-513,Barley,Grains,44,5,20,14,8,11,10,12,9,13
+CE-514,Rice Flour,Grains,50,8,8,0,3,2,4,1,5,6
+CE-515,Whole Corn,Grains,76,4,13,8,7,9,6,10,11,5
+CE-516,Steel Cut Oats,Grains,153,7,18,12,14,11,15,16,10,13
+PL-501,Moong Dal,Pulses,65,5,14,3,2,4,1,5,6,0
+PL-502,Chana Dal,Pulses,132,8,19,7,9,6,10,11,5,8
+PL-503,Masoor Dal,Pulses,121,4,7,14,11,15,16,10,13,12
+PL-504,Urad Dal,Pulses,122,7,12,3,7,8,2,5,4,6
+PL-505,Whole Moong,Pulses,38,3,17,12,13,7,10,9,11,8
+PL-506,Kabuli Chana,Pulses,196,6,5,18,12,15,14,16,13,17
+PL-507,Kala Chana,Pulses,48,2,10,4,7,6,8,5,9,10
+PL-508,Rajma,Pulses,48,5,15,12,11,13,10,14,15,9
+PL-509,White Peas,Pulses,102,8,20,3,5,2,6,7,1,4
+PL-510,Black Eyed Beans,Pulses,107,4,8,10,7,11,12,6,9,8
+PL-511,Yellow Peas,Pulses,187,7,13,12,16,17,11,14,13,15
+PL-512,Whole Masoor,Pulses,125,3,18,8,9,3,6,5,7,4
+PL-513,Whole Urad,Pulses,174,6,6,14,8,11,10,12,9,13
+PL-514,Soybeans,Pulses,42,2,11,0,3,2,4,1,5,6
+PL-515,Horse Gram,Pulses,94,5,16,8,7,9,6,10,11,5
+PL-516,Moth Beans,Pulses,176,8,21,12,14,11,15,16,10,13
+ML-501,Toned Milk,Dairy,78,6,17,3,2,4,1,5,6,0
+ML-502,Skimmed Milk,Dairy,18,2,5,7,9,6,10,11,5,8
+ML-503,Lactose Free Milk,Dairy,52,5,10,14,11,15,16,10,13,12
+ML-504,Greek Yogurt,Dairy,137,8,15,3,7,8,2,5,4,6
+ML-505,Strawberry Yogurt,Dairy,155,4,20,12,13,7,10,9,11,8
+ML-506,Buttermilk,Dairy,131,7,8,18,12,15,14,16,13,17
+ML-507,Salted Butter,Dairy,65,3,13,4,7,6,8,5,9,10
+ML-508,Unsalted Butter,Dairy,134,6,18,12,11,13,10,14,15,9
+ML-509,Fresh Cream,Dairy,71,2,6,3,5,2,6,7,1,4
+ML-510,Cheese Slices,Dairy,126,5,11,10,7,11,12,6,9,8
+ML-511,Cheddar Block,Dairy,0,8,16,12,16,17,11,14,13,15
+ML-512,Mozzarella,Dairy,141,4,21,8,9,3,6,5,7,4
+ML-513,Ghee,Dairy,105,7,9,14,8,11,10,12,9,13
+ML-514,Flavoured Milk,Dairy,6,3,14,0,3,2,4,1,5,6
+ML-515,Milk Powder,Dairy,57,6,19,8,7,9,6,10,11,5
+ML-516,Condensed Milk,Dairy,91,2,7,12,14,11,15,16,10,13
+PC-501,Mustard Oil,Pantry,91,7,20,3,2,4,1,5,6,0
+PC-502,Groundnut Oil,Pantry,95,3,8,7,9,6,10,11,5,8
+PC-503,Coconut Oil,Pantry,167,6,13,14,11,15,16,10,13,12
+PC-504,Olive Oil,Pantry,117,2,18,3,7,8,2,5,4,6
+PC-505,Rock Salt,Pantry,158,5,6,12,13,7,10,9,11,8
+PC-506,Iodized Salt,Pantry,156,8,11,18,12,15,14,16,13,17
+PC-507,Jaggery Powder,Pantry,82,4,16,4,7,6,8,5,9,10
+PC-508,Brown Sugar,Pantry,156,7,21,12,11,13,10,14,15,9
+PC-509,Honey,Pantry,8,3,9,3,5,2,6,7,1,4
+PC-510,Tomato Ketchup,Pantry,145,6,14,10,7,11,12,6,9,8
+PC-511,Soy Sauce,Pantry,137,2,19,12,16,17,11,14,13,15
+PC-512,White Vinegar,Pantry,33,5,7,8,9,3,6,5,7,4
+PC-513,Tamarind Paste,Pantry,126,8,12,14,8,11,10,12,9,13
+PC-514,Mango Pickle,Pantry,68,4,17,0,3,2,4,1,5,6
+PC-515,Lemon Pickle,Pantry,113,7,5,8,7,9,6,10,11,5
+PC-516,Peanut Butter,Pantry,114,3,10,12,14,11,15,16,10,13
+SP-501,Turmeric Powder,Spices,87,8,6,3,2,4,1,5,6,0
+SP-502,Kashmiri Chili Powder,Spices,113,4,11,7,9,6,10,11,5,8
+SP-503,Cumin Seeds,Spices,190,7,16,14,11,15,16,10,13,12
+SP-504,Coriander Powder,Spices,10,3,21,3,7,8,2,5,4,6
+SP-505,Garam Masala,Spices,88,6,9,12,13,7,10,9,11,8
+SP-506,Black Pepper,Spices,76,2,14,18,12,15,14,16,13,17
+SP-507,Green Cardamom,Spices,99,5,19,4,7,6,8,5,9,10
+SP-508,Whole Cloves,Spices,161,8,7,12,11,13,10,14,15,9
+SP-509,Cinnamon Sticks,Spices,22,4,12,3,5,2,6,7,1,4
+SP-510,Bay Leaves,Spices,164,7,17,10,7,11,12,6,9,8
+SP-511,Mustard Seeds,Spices,144,3,5,12,16,17,11,14,13,15
+SP-512,Fennel Seeds,Spices,66,6,10,8,9,3,6,5,7,4
+SP-513,Ajwain,Spices,70,2,15,14,8,11,10,12,9,13
+SP-514,Asafoetida,Spices,81,5,20,0,3,2,4,1,5,6
+SP-515,Fenugreek Seeds,Spices,56,8,8,8,7,9,6,10,11,5
+SP-516,Dry Ginger Powder,Spices,0,4,13,12,14,11,15,16,10,13
+BK-501,Whole Wheat Bread,Bakery,79,2,9,3,2,4,1,5,6,0
+BK-502,White Bread,Bakery,131,5,14,7,9,6,10,11,5,8
+BK-503,Multigrain Bread,Bakery,213,8,19,14,11,15,16,10,13,12
+BK-504,Pav Buns,Bakery,130,4,7,3,7,8,2,5,4,6
+BK-505,Burger Buns,Bakery,108,7,12,12,13,7,10,9,11,8
+BK-506,Garlic Bread,Bakery,53,3,17,18,12,15,14,16,13,17
+BK-507,Plain Rusk,Bakery,99,6,5,4,7,6,8,5,9,10
+BK-508,Elaichi Rusk,Bakery,99,2,10,12,11,13,10,14,15,9
+BK-509,Butter Croissant,Bakery,113,5,15,3,5,2,6,7,1,4
+BK-510,Banana Muffin,Bakery,63,8,20,10,7,11,12,6,9,8
+BK-511,Chocolate Muffin,Bakery,168,4,8,12,16,17,11,14,13,15
+BK-512,Fruit Cake,Bakery,82,7,13,8,9,3,6,5,7,4
+BK-513,Pizza Base,Bakery,91,3,18,14,8,11,10,12,9,13
+BK-514,Brioche Buns,Bakery,77,6,6,0,3,2,4,1,5,6
+BK-515,Pita Bread,Bakery,93,2,11,8,7,9,6,10,11,5
+BK-516,Breadsticks,Bakery,160,5,16,12,14,11,15,16,10,13
+SC-501,Potato Chips,Snacks,92,3,12,3,2,4,1,5,6,0
+SC-502,Banana Chips,Snacks,149,6,17,7,9,6,10,11,5,8
+SC-503,Masala Peanuts,Snacks,28,2,5,14,11,15,16,10,13,12
+SC-504,Roasted Makhana,Snacks,55,5,10,3,7,8,2,5,4,6
+SC-505,Chana Jor Garam,Snacks,70,8,15,12,13,7,10,9,11,8
+SC-506,Aloo Bhujia,Snacks,126,4,20,18,12,15,14,16,13,17
+SC-507,Sev Mamra,Snacks,116,7,8,4,7,6,8,5,9,10
+SC-508,Moong Dal Snack,Snacks,121,3,13,12,11,13,10,14,15,9
+SC-509,Khakhra,Snacks,127,6,18,3,5,2,6,7,1,4
+SC-510,Nacho Chips,Snacks,122,2,6,10,7,11,12,6,9,8
+SC-511,Cream Crackers,Snacks,102,5,11,12,16,17,11,14,13,15
+SC-512,Chocolate Cookies,Snacks,98,8,16,8,9,3,6,5,7,4
+SC-513,Oat Biscuits,Snacks,112,4,21,14,8,11,10,12,9,13
+SC-514,Marie Biscuits,Snacks,90,7,9,0,3,2,4,1,5,6
+SC-515,Salted Popcorn,Snacks,111,3,14,8,7,9,6,10,11,5
+SC-516,Trail Mix,Snacks,65,6,19,12,14,11,15,16,10,13
+DR-501,Apple Juice,Beverages,105,4,15,3,2,4,1,5,6,0
+DR-502,Mango Drink,Beverages,167,7,20,7,9,6,10,11,5,8
+DR-503,Mixed Fruit Juice,Beverages,151,3,8,14,11,15,16,10,13,12
+DR-504,Lemon Soda,Beverages,70,6,13,3,7,8,2,5,4,6
+DR-505,Plain Soda,Beverages,0,2,18,12,13,7,10,9,11,8
+DR-506,Ginger Ale,Beverages,134,5,6,18,12,15,14,16,13,17
+DR-507,Cola,Beverages,133,8,11,4,7,6,8,5,9,10
+DR-508,Coconut Water,Beverages,143,4,16,12,11,13,10,14,15,9
+DR-509,Green Tea,Beverages,141,7,21,3,5,2,6,7,1,4
+DR-510,Masala Tea,Beverages,51,3,9,10,7,11,12,6,9,8
+DR-511,Instant Coffee,Beverages,70,6,14,12,16,17,11,14,13,15
+DR-512,Filter Coffee,Beverages,72,2,19,8,9,3,6,5,7,4
+DR-513,Cold Coffee,Beverages,58,5,7,14,8,11,10,12,9,13
+DR-514,Energy Drink,Beverages,103,8,12,0,3,2,4,1,5,6
+DR-515,Tonic Water,Beverages,129,4,17,8,7,9,6,10,11,5
+DR-516,Iced Lemon Tea,Beverages,189,7,5,12,14,11,15,16,10,13
+FZ-501,Frozen Peas,Frozen,118,5,18,3,2,4,1,5,6,0
+FZ-502,Frozen Sweet Corn,Frozen,168,8,6,7,9,6,10,11,5,8
+FZ-503,Frozen Mixed Vegetables,Frozen,84,4,11,14,11,15,16,10,13,12
+FZ-504,Frozen Paratha,Frozen,85,7,16,3,7,8,2,5,4,6
+FZ-505,Frozen Samosas,Frozen,98,3,21,12,13,7,10,9,11,8
+FZ-506,Frozen Spring Rolls,Frozen,75,6,9,18,12,15,14,16,13,17
+FZ-507,Frozen Momos,Frozen,101,2,14,4,7,6,8,5,9,10
+FZ-508,Frozen French Fries,Frozen,165,5,19,12,11,13,10,14,15,9
+FZ-509,Frozen Hash Browns,Frozen,138,8,7,3,5,2,6,7,1,4
+FZ-510,Frozen Veg Patties,Frozen,42,4,12,10,7,11,12,6,9,8
+FZ-511,Vanilla Ice Cream,Frozen,150,7,17,12,16,17,11,14,13,15
+FZ-512,Chocolate Ice Cream,Frozen,71,3,5,8,9,3,6,5,7,4
+FZ-513,Mango Ice Cream,Frozen,137,6,10,14,8,11,10,12,9,13
+FZ-514,Strawberry Ice Cream,Frozen,95,2,15,0,3,2,4,1,5,6
+FZ-515,Frozen Blueberries,Frozen,147,5,20,8,7,9,6,10,11,5
+FZ-516,Frozen Strawberries,Frozen,212,8,8,12,14,11,15,16,10,13
+HH-501,Dishwash Liquid,Household,15,6,21,3,2,4,1,5,6,0
+HH-502,Dishwash Bar,Household,40,2,9,7,9,6,10,11,5,8
+HH-503,Laundry Detergent,Household,107,5,14,14,11,15,16,10,13,12
+HH-504,Fabric Softener,Household,100,8,19,3,7,8,2,5,4,6
+HH-505,Floor Cleaner,Household,101,4,7,12,13,7,10,9,11,8
+HH-506,Glass Cleaner,Household,184,7,12,18,12,15,14,16,13,17
+HH-507,Toilet Cleaner,Household,29,3,17,4,7,6,8,5,9,10
+HH-508,Disinfectant Wipes,Household,170,6,5,12,11,13,10,14,15,9
+HH-509,Paper Towels,Household,34,2,10,3,5,2,6,7,1,4
+HH-510,Aluminium Foil,Household,0,5,15,10,7,11,12,6,9,8

@@ -1,6 +1,6 @@
 # GenAI Inventory Assistant
 
-A Next.js App Router project for inventory monitoring, demand planning, reorder recommendations, and voice-assisted inventory questions. It starts with 14 fictional grocery products.
+A Next.js App Router project for inventory monitoring, demand planning, reorder recommendations, and voice-assisted inventory questions. It starts with 200 fictional grocery products across 12 categories. The original Basmati Rice demo is included.
 
 ## Start the project
 
@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-Node.js 20.9 or newer is required. For a production check, run `npm run build` and `npm run start`.
+Node.js 22.13 or newer is required for the team SQLite workspace. For a production check, run `npm run build` and `npm run start`.
 
 ## Try the ESE demo
 
@@ -23,6 +23,18 @@ Node.js 20.9 or newer is required. For a production check, run `npm run build` a
 4. Open **Data**, download the sample CSV, and upload a modified copy. Change Rice stock to 70 to see its alert clear.
 
 Recording works on localhost or HTTPS in browsers with MediaRecorder and microphone access. Browser dictation support depends on the browser, microphone permissions, and its recognition service. Recordings are available for playback while the chat stays open.
+
+## Replenishment workspace
+
+- Open **Reorder alerts → Review purchase drafts**, or choose **Replenishment**.
+- The sample includes illustrative supplier quotes in INR and a sample donor branch. For your CSV, enter supplier name, unit price, current quantity available, delivery days, shipping and GST in **Edit supplier quotes**.
+- Early warnings appear in the workspace. You can enable desktop notifications while the app is open. Ask the assistant “What if demand increases by 30% for Basmati Rice?” to preview a change without applying it.
+- The app generates an estimated bill automatically for eligible items. It compares supplier timing, availability and estimated cost. The estimate applies GST to the item subtotal. Review the amounts and use **Confirm purchase order** once.
+- Confirmed orders are recorded locally. **Print / save PDF** exports a purchase order and estimate you can share. The app does not email suppliers, take payment or generate a supplier-issued tax invoice.
+- **Mark received** increases on-hand stock. **Record sale** reduces it, rejects overselling and records stockout days. **Transfer stock** moves inventory from the donor branch and preserves its reserve.
+- Import dated demand history with the header sku,date,units_sold,stockout. Use past dates in YYYY-MM-DD format and 0 or 1 for stockout. Each SKU/date pair is unique. A date from the uploaded history overrides any local entries for that date.
+- The forecast averages in-stock days in a 56-day window, with the original seven-day CSV values as a fallback. The sample supplies a 28-day demo history. Festival and promotion changes are adjustable assumptions, and missed demand is an estimate.
+- Scenario settings, supplier quotes, orders and movements persist in IndexedDB on the same browser and website. Importing a different inventory snapshot starts a separate ledger. To return to a previous ledger, reopen the same inventory snapshot.
 
 ## Enable live AI and recorded-audio transcription
 
@@ -34,9 +46,21 @@ The live chat sends your question and calculated inventory metrics to Groq. The 
 
 ## CSV and calculation
 
-Use one row per SKU. Required columns are `sku`, `product`, `category`, `stock`, `lead_days`, `safety_stock`, and `sold_d1` through `sold_d7`. Enter the seven sales days oldest first and use zero when there were no sales. A CSV can contain up to 150 products and occupy up to 192 KB. Invalid imports leave the current dataset active.
+Use one row per SKU. Required columns are `sku`, `product`, `category`, `stock`, `lead_days`, `safety_stock`, and `sold_d1` through `sold_d7`. Enter the seven sales days oldest first and use zero when there were no sales. A CSV can contain up to 250 products and occupy up to 192 KB. Invalid imports leave the current dataset active.
 
 Daily demand is the last seven days of sales divided by seven. The app uses that rate to estimate next-week demand and supplier lead-time demand. It rounds lead-time demand up and adds safety stock to calculate the reorder point. Suggested orders bring flagged items up to the reorder point plus one further week of demand. The simple forecast assumes a steady sales rate and excludes promotions, seasonality, and incoming purchase orders.
+
+## Planning team workspace
+
+Run **START PLANNING TEAM.cmd** for an interactive localhost demo. In **Planning team**, choose a demo Planner, Admin or Viewer and sign in. The launcher enables three deliberately public demo logins for local evaluation.
+
+- Open **System architecture** in the sidebar to inspect the stages and jump into the working flow. The application uses Next.js server routes, Node SQLite and a native JavaScript histogram gradient-boosted model.
+- The ERP importer accepts SKU or item_code, date or sales_date, and units_sold or quantity. A stockout column is optional. It validates records, merges duplicate product dates and reports skipped rows.
+- With 60 training and holdout rows after lag preparation, the gradient-boosted model uses recent lags and calendar inputs. Short histories use a recent-average fallback. Fourteen- and thirty-day bands are approximate holdout-error estimates.
+- Use a negative or positive demand change and a supplier delay to recalculate the order recommendation. The assistant reads the current team stock snapshot, calculated forecasts and policies. It uses the GPT-OSS 120B model with a server key, six read-only tools and a maximum of four tool rounds. A traced rule-based fallback is available.
+- Planners can submit purchase drafts, while Admins approve, reject and mark receipts. Viewers can review forecasts and orders. Use the decision brief and approved purchase order downloads for confirmed INR estimates and IST timestamps. Supplier emails are previews. Server-side PO decisions and inventory changes are logged.
+- Team data are stored transactionally in SQLite on the local Next.js server, separately from the browser-only inventory ledger. Older workspace JSON is imported when the database is first opened. Use **Sync current inventory and quotes** to send that ledger’s latest snapshot to the team. Keep team storage on a persistent volume and use one server process.
+- For a non-demo local setup, leave TEAM_DEMO unset and set TEAM_LOCAL_ENABLED=1, TEAM_SESSION_SECRET and separate TEAM_ADMIN_PASSWORD, TEAM_PLANNER_PASSWORD and TEAM_VIEWER_PASSWORD values. Use strong credentials. GROQ_API_KEY remains optional for the local demo. Team mode is disabled by default outside the dedicated launcher.
 
 ## Project structure
 

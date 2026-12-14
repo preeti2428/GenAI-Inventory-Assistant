@@ -6,3 +6,4 @@ out/
 *.log
 .vercel/
 .npm-cache/
+.inventory-team/

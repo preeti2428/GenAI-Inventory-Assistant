@@ -1,0 +1,35 @@
+
+.team { display:grid; gap:16px; }
+.team-hero { background:linear-gradient(125deg,#111a2b,#29225b); color:#fff; border-radius:15px; padding:22px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.team-hero p,.team-card p { margin:6px 0 10px; }
+.team-pipeline,.team-grid,.team-figures { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.team-pipeline { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.team-tile { background:#172033; color:#e3e9f7; border:1px solid #2c3852; border-radius:12px; padding:13px; min-width:0; }
+.team-tile h2 { color:#b8f0cd; font-size:1rem; margin:0 0 6px; }
+.team-tile p,.team-tile strong { overflow-wrap:anywhere; }
+.team-card { padding:18px; min-width:0; }
+.team-card h2 { margin:0 0 8px; }
+.team-card h3 { margin:13px 0 7px; }
+.team-actions,.team-form,.team-bar { display:flex; flex-wrap:wrap; align-items:end; gap:9px; }
+.team-bar { justify-content:space-between; }
+.team-card .team-form { margin:10px 0; }
+.team label { display:grid; gap:4px; font-weight:600; font-size:.9rem; }
+.team label input,.team label select { max-width:100%; min-width:0; width:100%; }
+.team-question { flex:1 1 220px; }
+.team-upload { margin-top:12px; }
+.team-muted { color:#555268; font-size:.9rem; }
+.team-role { padding:5px 10px; border-radius:7px; color:#15271f; background:#b8f0cd; font-weight:650; }
+.team-figures > div,.team-reply { background:#f3f1fb; border-radius:9px; padding:12px; margin:8px 0; min-width:0; }
+.team-figures strong,.team-figures small { display:block; margin:4px 0; }
+.team-figures strong { font-size:1.4rem; color:#2b1d69; }
+.team-dl { margin:9px 0; }
+.team-dl div { display:flex; justify-content:space-between; padding:5px 0; gap:8px; }
+.team-dl dd { margin:0; font-weight:650; }
+.team-order { border-top:1px solid #e4dfef; padding:9px 0; }
+.team-order summary { cursor:pointer; color:#492890; font-weight:650; }
+.team-order pre { background:#f5f3fa; padding:10px; white-space:pre-wrap; overflow-wrap:anywhere; }
+.team-reply p { white-space:pre-wrap; }
+.team-report { background:#f5f3fa; padding:13px; border-radius:8px; white-space:pre-wrap; overflow-wrap:anywhere; }
+.team-card[id] { scroll-margin-top:20px; }
+@media(max-width:950px) {.team-pipeline{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:635px) {.team-grid{grid-template-columns:minmax(0,1fr);} .team-card{padding:13px;}}

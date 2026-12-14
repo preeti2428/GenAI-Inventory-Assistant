@@ -1,0 +1,45 @@
+
+.architecture-map {
+ display:grid; grid-template-columns:minmax(0,1fr) 34px minmax(0,1.13fr) 34px minmax(0,1fr) 34px minmax(0,1.12fr);
+ grid-template-rows:minmax(120px,auto) minmax(120px,auto);
+ position:relative; align-items:stretch; gap:13px 0; padding:24px;
+ background:linear-gradient(135deg,#17142d,#27214b); border:1px solid #443b68; border-radius:16px;
+}
+.architecture-node {
+ position:relative; z-index:1; display:grid; align-content:center; justify-items:start; gap:7px;
+ padding:14px; text-align:left; min-width:0; color:#f7f4fe; background:#2c2648;
+ border:1px solid #5d527d; border-radius:12px; overflow-wrap:anywhere;
+}
+.architecture-node[aria-pressed=true] { background:#3d325f; border-color:#e0f6a2; box-shadow:0 0 0 2px #d6ff9633; }
+.architecture-icon { display:grid; place-items:center; width:33px; height:33px; border-radius:8px; color:#e0f6a2; background:#504273; }
+.architecture-icon .icon { width:18px; height:18px; }
+.architecture-node small { color:#dad0ee; }
+.architecture-access,.architecture-assistant,.architecture-outputs { grid-row:1/3; align-self:center; min-height:137px; }
+.architecture-access { grid-column:1; }
+.architecture-forecast { grid-column:3; grid-row:1; }
+.architecture-data { grid-column:3; grid-row:2; }
+.architecture-assistant { grid-column:5; }
+.architecture-outputs { grid-column:7; }
+.architecture-wire { position:relative; grid-row:1/3; color:#b8a3e4; min-width:0; }
+.arch-start { grid-column:2; }
+.arch-upper { grid-column:4; }
+.arch-lower { grid-column:4; }
+.arch-end { grid-column:6; }
+.arch-start::before,.arch-upper::before { content:""; position:absolute; inset:23% 0; border:1px solid currentColor; }
+.arch-start::before { left:50%; border-right:0; }
+.arch-upper::before { right:50%; border-left:0; }
+.arch-start::after,.arch-lower::after,.arch-end::after { content:""; position:absolute; height:1px; background:currentColor; left:0; right:0; top:50%; }
+.arch-start::after { right:50%; }
+.arch-lower::after { left:50%; }
+.architecture-detail { padding:17px; margin-top:15px; display:flex; gap:14px; justify-content:space-between; align-items:center; }
+.architecture-detail p { margin:6px 0; }
+@media(max-width:1050px) {
+ .architecture-map { grid-template-columns:minmax(0,1fr) 21px minmax(0,1.13fr) 21px minmax(0,1fr) 21px minmax(0,1.12fr); padding:13px; }
+ .architecture-node { padding:9px; }
+}
+@media(max-width:760px) {
+ .architecture-map { display:grid; grid-template-columns:1fr; grid-template-rows:none; gap:10px; }
+ .architecture-node { grid-column:auto; grid-row:auto; min-height:0; padding:11px; }
+ .architecture-wire { display:none; }
+ .architecture-detail { align-items:flex-start; flex-direction:column; }
+}

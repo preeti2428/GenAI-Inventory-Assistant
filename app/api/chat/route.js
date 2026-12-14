@@ -23,7 +23,11 @@ export async function POST(request) {
     if (!key) return Response.json({answer: fallback(), mode: 'demo'});
 
     try {
-      const inventory = items.map(({sales, ...metrics}) => metrics);
+      const highestDemand = [...items].sort((a,b)=>b.forecast-a.forecast).slice(0,8);
+      const contextItems = [...new Set([...matches,...highestDemand,...items])].slice(0,28);
+      const inventory = contextItems.map(({sales, ...metrics}) => metrics);
+      const totals = {products:items.length,stock:items.reduce((sum,item)=>sum+item.stock,0),
+        forecast:items.reduce((sum,item)=>sum+item.forecast,0),alerts:items.filter(item=>item.status!=='Healthy').length};
       const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST',
         headers: {'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'},
@@ -32,7 +36,7 @@ export async function POST(request) {
           model: process.env.GROQ_MODEL || 'openai/gpt-oss-20b',
           temperature: 0.2, max_completion_tokens: 1200,
           messages: [{role: 'system', content: instruction}, {
-            role: 'user', content: JSON.stringify({question, selectedSku: sku, inventory})
+            role: 'user', content: JSON.stringify({question, selectedSku: sku, totals, totalMetricsAreForFullDataset:true, inventory})
           }]
         })
       });
