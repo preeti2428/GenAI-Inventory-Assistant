@@ -3,12 +3,17 @@ import {planInventory} from '../../../lib/inventory.mjs';
 import {cleanSales} from '../../../lib/team-forecast.mjs';
 import {answerTeam} from '../../../lib/team-assistant.mjs';
 import {TeamStorageError} from '../../../lib/team-postgres.mjs';
-import {audit,changeTeam,cookie,decideDraft,demoMode,getRole,login,readTeam,submitDraft,
+import {audit,changeTeam,cookie,decideDraft,demoMode,forgetRoles,getRole,login,readTeam,rememberedRoles,rememberRole,resumeRole,submitDraft,
   teamEnabled,teamPlan,verifiedQuotes} from '../../../lib/team-server.mjs';
 
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
 const json=(value,status=200,extra={})=>Response.json(value,{status,headers:{'Cache-Control':'no-store',...extra}});
+const secureRequest=request=>process.env.VERCEL==='1'||new URL(request.url).protocol==='https:';
+function withCookies(response,values){
+  for(const value of values)response.headers.append('Set-Cookie',value);
+  return response;
+}
 const blocked=()=>json({error:'Planning Team is unavailable on this server. Use the localhost demo or contact the site administrator.'},503);
 function failed(error){
   if(error instanceof TeamStorageError){
@@ -22,7 +27,11 @@ const can=(role,action)=>action==='ask'||(['approve','reject','receive'].include
 export async function GET(request){
   if(!teamEnabled())return blocked();
   const role=getRole(request);
-  if(!role)return json({role:null,demo:demoMode()});
+  if(!role){
+    const secure=secureRequest(request);
+    const demo=demoMode();
+    return json({role:null,demo,canRemember:secure&&!demo,remembered:rememberedRoles(request,secure)});
+  }
   try{
     const state=await readTeam();
     const products=planInventory(state.csv).map(({sku,product})=>({sku,product}));
@@ -40,16 +49,21 @@ export async function POST(request){
   if(!fromApp(request))return json({error:'Use the team workspace to perform this action.'},403);
   if(!request.headers.get('content-type')?.startsWith('application/json'))return json({error:'Expected JSON.'},415);
   try{
-    const {action,role:requested,password,sku,change=0,delay=0,csv,quotes,question,id,version}
+    const {action,role:requested,password,remember,sku,change=0,delay=0,csv,quotes,question,id,version}
       =JSON.parse(await(await limitedBody(request,950000)).text())??{};
-    const secure=process.env.VERCEL==='1'||new URL(request.url).protocol==='https:';
-    if(action==='login'){
-      const token=login(requested,password);
-      if(!token)return json({error:'Login failed. Check the role and password, then try again.'},401);
-      await changeTeam(state=>audit(state,requested,'Sign-in','Team workspace session'));
-      return json({role:requested},200,{'Set-Cookie':cookie(token,secure)});
+    const secure=secureRequest(request);
+    if(action==='login'||action==='resume'){
+      const saved=action==='resume';
+      const token=saved?resumeRole(request,requested,secure):login(requested,password);
+      if(!token)return json({error:saved?'Saved sign-in expired. Enter the role password again.':
+        'Login failed. Check the role and password, then try again.'},401);
+      await changeTeam(state=>audit(state,requested,'Sign-in',saved?'Saved browser role':'Team workspace session'));
+      const cookies=[cookie(token,secure)];
+      if(!saved&&remember===true&&secure&&!demoMode())cookies.push(rememberRole(requested,secure));
+      return withCookies(json({role:requested}),cookies);
     }
     if(action==='logout')return json({role:null},200,{'Set-Cookie':cookie('',secure,0)});
+    if(action==='forget')return withCookies(json({message:'Saved roles cleared from this browser.'}),forgetRoles(secure));
     const role=getRole(request);
     if(!role)return json({error:'Sign in to the team workspace.'},401);
     if(!can(role,action))return json({error:'This action requires a different role.'},403);

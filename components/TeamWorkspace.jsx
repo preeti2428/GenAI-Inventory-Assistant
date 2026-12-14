@@ -38,7 +38,8 @@ export default function TeamWorkspace({inventoryCsv,inventoryQuotes,focusStage})
   const [notice,setNotice]=useState('');
   const [error,setError]=useState('');
   const [roleChoice,setRoleChoice]=useState('Planner');
-  const [password,setPassword]=useState('');
+  const [password,setPassword]=useState(null);
+  const [remember,setRemember]=useState(false);
   const [sku,setSku]=useState('');
   const [demand,setDemand]=useState(0);
   const [delay,setDelay]=useState(0);
@@ -67,17 +68,22 @@ export default function TeamWorkspace({inventoryCsv,inventoryQuotes,focusStage})
         body:JSON.stringify(payload)});
       if(payload.action==='ask')setReply(result);
       else{
-        if(payload.action==='logout'){setState(previous=>({role:null,demo:previous.demo}));setReply(null);}
-        if(payload.action==='login'){setPassword('');setSku('');}
+        if(payload.action==='logout'){setState(null);setReply(null);}
+        if(payload.action==='login'||payload.action==='resume'){setPassword(null);setRemember(false);setSku('');}
         if(payload.action==='inventory')setSku('');
         setRevision(old=>old+1);
       }
       if(result.message)setNotice(result.message);
-    }catch(error){setError(error.message);}
+    }catch(error){
+      setError(error.message);
+      if(payload.action==='resume')setRevision(old=>old+1);
+    }
     finally{setBusy(false);}
   }
 
   const role=state?.role;
+  const savedRole=state?.remembered?.includes(roleChoice);
+  const loginPassword=password??(state?.demo?demoPasswords[roleChoice]:'');
   const plan=state?.plan;
   useEffect(()=>{
     if(!role||!plan||!focusStage)return;
@@ -100,15 +106,24 @@ export default function TeamWorkspace({inventoryCsv,inventoryQuotes,focusStage})
     {state&&!role&&<article className="card team-card team-login">
       <h2>Sign in to the team</h2>
       <p>Planners prepare drafts, Admins decide, and Viewers can inspect forecasts and orders.</p>
-      {state.demo&&<div className="team-actions" aria-label="Demo roles">{roleNames.map(name=>
-        <button key={name} className="subtle" onClick={()=>{setRoleChoice(name);setPassword(demoPasswords[name]);}}>
-          Use demo {name}</button>)}</div>}
-      <form className="team-form" onSubmit={event=>{event.preventDefault();void perform({action:'login',role:roleChoice,password});}}>
-        <label>Role<select value={roleChoice} onChange={event=>setRoleChoice(event.target.value)}>
+      <form className="team-form" onSubmit={event=>{
+        event.preventDefault();
+        void perform(savedRole?{action:'resume',role:roleChoice}:
+          {action:'login',role:roleChoice,password:loginPassword,remember});
+      }}>
+        <label>Role<select value={roleChoice} disabled={busy} onChange={event=>{
+          setRoleChoice(event.target.value);setPassword(null);setRemember(false);setError('');
+        }}>
           {roleNames.map(name=><option key={name}>{name}</option>)}</select></label>
-        <label>Password<input type="password" required value={password} onChange={event=>setPassword(event.target.value)} autoComplete="current-password"/></label>
-        <button className="primary" disabled={busy}>Sign in</button>
+        {!savedRole&&<label>Password<input type="password" required value={loginPassword} onChange={event=>setPassword(event.target.value)} autoComplete="current-password"/></label>}
+        <button className="primary" disabled={busy}>{savedRole?'Sign in as '+roleChoice:'Sign in'}</button>
+        {!savedRole&&state.canRemember&&<label className="team-remember">
+          <input type="checkbox" checked={remember} onChange={event=>setRemember(event.target.checked)}/>
+          Remember this role on this browser for 7 days
+        </label>}
       </form>
+      {state.remembered?.length>0&&<button type="button" className="subtle" disabled={busy}
+        onClick={()=>perform({action:'forget'})}>Forget saved roles on this browser</button>}
     </article>}
     {role&&plan&&<>
       <div className="team-pipeline">

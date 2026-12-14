@@ -68,6 +68,8 @@ Run **START PLANNING TEAM.cmd** for an interactive localhost demo. In **Planning
 2. In **Settings → Environment Variables**, set `TEAM_ENABLED=1` for Production. Add `TEAM_SESSION_SECRET` (at least 32 characters) and three distinct passwords of 16–160 characters as secrets: `TEAM_ADMIN_PASSWORD`, `TEAM_PLANNER_PASSWORD`, and `TEAM_VIEWER_PASSWORD`. Generate independent random values and share each role password only with its users. To generate a secret locally, run `node -p "require('node:crypto').randomBytes(32).toString('hex')"`.
 3. Deploy the updated project and open **Planning team**. The first successful login creates and seeds the Postgres workspace. In a fresh database, it starts with the sample catalog and its own orders and audit history. To use your inventory, sign in as Planner or Admin and use **Sync current inventory and quotes**.
 
+On your own browser, select **Remember this role on this browser for 7 days** when signing in. After sign-out, select the same role to sign in without entering its password again. Each role must be verified separately. Select **Forget saved roles on this browser** on the sign-in screen to remove the saved sign-ins.
+
 Postgres stores the shared workspace in a single JSONB row. Each write locks that row within a transaction, so draft, approval and receipt changes remain consistent across Vercel instances. The Windows launcher continues to use its own SQLite data. Local demo credentials apply only to the localhost setup.
 
 ## Project structure
